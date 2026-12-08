@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How far can you see? Horizon distance and Earth curvature</title>
-<meta name="description" content="How far away the horizon is from any height, and whether a far-off mountain or island clears the curve of the Earth, with refraction allowed for.">
+<meta name="description" content="How far away the horizon is at sea level or from any height, in km or miles, and whether a far-off mountain clears the curve of the Earth.">
 <link rel="canonical" href="https://scanthehorizon.app/how-far-can-you-see/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="referrer" content="no-referrer">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://scanthehorizon.app/how-far-can-you-see/">
 <meta property="og:site_name" content="Scan the Horizon">
 <meta property="og:title" content="How far can you see? The distance to the horizon">
-<meta property="og:description" content="How far away the horizon is from any height, and whether a far-off mountain or island clears the curve of the Earth, with refraction allowed for.">
+<meta property="og:description" content="How far away the horizon is at sea level or from any height, in km or miles, and whether a far-off mountain clears the curve of the Earth.">
 <meta property="og:image" content="https://scanthehorizon.app/how-far-can-you-see/og-how-far-can-you-see.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How far can you see? The distance to the horizon">
-<meta name="twitter:description" content="How far away the horizon is from any height, and whether a far-off mountain or island clears the curve of the Earth, with refraction allowed for.">
+<meta name="twitter:description" content="How far away the horizon is at sea level or from any height, in km or miles, and whether a far-off mountain clears the curve of the Earth.">
 <meta name="twitter:image" content="https://scanthehorizon.app/how-far-can-you-see/og-how-far-can-you-see.png">
 <meta name="twitter:image:alt" content="Diagram of a line of sight from an eye above a curved sea, touching the horizon, with a far mountain partly hidden below it, under the title How far can you see?">
 <meta name="theme-color" content="#f3f1ea" media="(prefers-color-scheme: light)">
@@ -55,11 +55,11 @@
    "@type": "Article",
    "@id": "https://scanthehorizon.app/how-far-can-you-see/#article",
    "headline": "How far can you see? The distance to the horizon",
-   "description": "How far away the horizon is from any height, and whether a far-off mountain or island clears the curve of the Earth, with refraction allowed for.",
+   "description": "How far away the horizon is at sea level or from any height, in km or miles, and whether a far-off mountain clears the curve of the Earth.",
    "image": "https://scanthehorizon.app/how-far-can-you-see/og-how-far-can-you-see.png",
    "inLanguage": "en",
    "datePublished": "2026-11-21",
-   "dateModified": "2026-11-21",
+   "dateModified": "2026-12-09",
    "author": {
     "@id": "https://adamwoodland.com/#person"
    },
@@ -82,10 +82,10 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "How far away is the horizon?",
+     "name": "How far away is the horizon at sea level?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "For someone standing at the water’s edge, with their eyes about 1.7 m up, the sea horizon is about 5.0 km away (4.7 km if light travelled in straight lines). The higher you are, the further it is: about 38 km from 100 m up and 121 km from 1,000 m."
+      "text": "Standing at sea level, with your eyes about 1.7 m (5 ft 7 in) up, the horizon is about 5.0 km (3.1 miles) away, or 4.7 km (2.9 miles) if light travelled in straight lines. The higher you are, the further it is: about 38 km (24 miles) from 100 m (328 ft) up and 121 km (75 miles) from 1,000 m (3,281 ft)."
      }
     },
     {
@@ -93,7 +93,7 @@
      "name": "How far can you see from a mountain?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "From the top of a 1,000 m mountain the sea horizon is about 121 km away, and another mountain further off can show above it: its top clears the curve if it is taller than the part the curve hides at that distance. The calculator above works that out."
+      "text": "From the top of a 1,000 m (3,281 ft) mountain the sea horizon is about 121 km (75 miles) away, and another mountain further off can show above it: its top clears the curve if it is taller than the part the curve hides at that distance. The calculator above works that out."
      }
     },
     {
@@ -116,7 +116,7 @@
 <main>
 <nav class="small" aria-label="Breadcrumb"><a href="/">Scan the Horizon</a> › How far can you see?</nav>
 <h1>How far can you see? The distance to the horizon</h1>
-<p class="lead">From your eyes, 1.7 m above the sea, the horizon is about 5.0 km away. Climb higher and it moves out fast: about 38 km from 100 m up, and 121 km from the top of a 1,000 m mountain.</p>
+<p class="lead">Standing at sea level, with your eyes 1.7 m (5 ft 7 in) up, the horizon is about 5.0 km (3.1 miles) away. Climb higher and it moves out fast: about 38 km (24 miles) from 100 m (328 ft) up, and 121 km (75 miles) from the top of a 1,000 m (3,281 ft) mountain.</p>
 <figure>
 <img src="/how-far-can-you-see/horizon-distance-earth-curvature.svg" width="960" height="420" alt="Diagram: an eye a little above a curved sea. The line of sight touches the sea at the horizon, and beyond it the lower part of a far mountain is hidden below the line.">
 <figcaption>Not to scale. The line of sight touches the sea at the horizon; beyond it, the curve hides the lower part of anything further away.</figcaption>
@@ -126,19 +126,23 @@
 <div class="card calc" id="calc1">
 <label for="eye">Your eyes, in metres above the sea (or the ground, on a flat plain)</label>
 <div class="row"><input id="eye" type="number" inputmode="decimal" min="0" max="20000" step="any" value="1.7"></div>
-<output id="eyeOut" for="eye" aria-live="polite"><span class="out">5.0 km <small>to the horizon</small></span><span class="small">4.7 km if light travelled in straight lines</span></output>
+<output id="eyeOut" for="eye" aria-live="polite"><span class="out">5.0 km <small>(3.1 miles) to the horizon</small></span><span class="small">4.7 km (2.9 miles) if light travelled in straight lines</span></output>
 </div>
 <div class="tablewrap"><table>
 <thead><tr><th scope="col">Eyes this high</th><th scope="col" class="num">Horizon, with refraction</th><th scope="col" class="num">In straight lines</th></tr></thead>
 <tbody>
-<tr><th scope="row">1.7 m <span class="muted">(standing at the water’s edge)</span></th><td class="num">5.0 km</td><td class="num">4.7 km</td></tr>
-<tr><th scope="row">10 m</th><td class="num">12 km</td><td class="num">11 km</td></tr>
-<tr><th scope="row">100 m</th><td class="num">38 km</td><td class="num">36 km</td></tr>
-<tr><th scope="row">556 m <span class="muted">(the top of Mount Beerwah)</span></th><td class="num">90 km</td><td class="num">84 km</td></tr>
-<tr><th scope="row">1,000 m</th><td class="num">121 km</td><td class="num">113 km</td></tr>
-<tr><th scope="row">3,000 m</th><td class="num">210 km</td><td class="num">196 km</td></tr>
-<tr><th scope="row">8,848 m <span class="muted">(the top of Mount Everest)</span></th><td class="num">360 km</td><td class="num">336 km</td></tr>
+<tr><th scope="row">1.7 m · 5 ft 7 in <span class="muted">(standing at sea level)</span></th><td class="num">5.0 km<br><span class="muted">3.1 miles</span></td><td class="num">4.7 km<br><span class="muted">2.9 miles</span></td></tr>
+<tr><th scope="row">10 m · 33 ft</th><td class="num">12 km<br><span class="muted">7.5 miles</span></td><td class="num">11 km<br><span class="muted">7.0 miles</span></td></tr>
+<tr><th scope="row">100 m · 328 ft</th><td class="num">38 km<br><span class="muted">24 miles</span></td><td class="num">36 km<br><span class="muted">22 miles</span></td></tr>
+<tr><th scope="row">556 m · 1,824 ft <span class="muted">(the top of Mount Beerwah)</span></th><td class="num">90 km<br><span class="muted">56 miles</span></td><td class="num">84 km<br><span class="muted">52 miles</span></td></tr>
+<tr><th scope="row">1,000 m · 3,281 ft</th><td class="num">121 km<br><span class="muted">75 miles</span></td><td class="num">113 km<br><span class="muted">70 miles</span></td></tr>
+<tr><th scope="row">3,000 m · 9,843 ft</th><td class="num">210 km<br><span class="muted">130 miles</span></td><td class="num">196 km<br><span class="muted">121 miles</span></td></tr>
+<tr><th scope="row">8,848 m · 29,029 ft <span class="muted">(the top of Mount Everest)</span></th><td class="num">360 km<br><span class="muted">224 miles</span></td><td class="num">336 km<br><span class="muted">209 miles</span></td></tr>
 </tbody></table></div>
+
+<h2>The horizon distance formula, in kilometres or miles</h2>
+<p>Allowing for the usual refraction, the distance to the horizon is about <strong>3.83 × √h kilometres</strong>, with h your eye height in metres, or <strong>1.31 × √h miles</strong>, with h in feet. If light travelled in straight lines it would be 3.57 × √h km, or 1.22 × √h miles. Both come from d = √(2Rh ÷ (1 − k)), where R is the Earth’s radius (6,371 km) and k the refraction coefficient: 0.13 here, 0 for straight lines.</p>
+<p>So at sea level, with your eyes 5 ft 7 in (1.7 m) up, the horizon is 1.31 × √5.6 ≈ 3.1 miles away, or 3.83 × √1.7 ≈ 5.0 km. From the top of a 100 ft (30 m) cliff it is 1.31 × √100 ≈ 13 miles (21 km).</p>
 
 <h2>Can you see a mountain that far away?</h2>
 <p>Beyond the horizon, the curve of the Earth hides the lower part of anything further off. A distant mountain shows only if it is taller than the part hidden at its distance.</p>
@@ -148,9 +152,9 @@
 <div><label for="dist">Distance to it (km)</label><input id="dist" type="number" inputmode="decimal" min="0" max="2000" step="any" value="50"></div>
 <div><label for="tall">Its height (m)</label><input id="tall" type="number" inputmode="decimal" min="0" max="20000" step="any" value="500"></div>
 </div>
-<output id="hidOut" for="h1 dist tall" aria-live="polite"><span class="out">138 m <small>hidden by the curve</small></span><span class="small">The top 362 m of it shows above the horizon.</span></output>
+<output id="hidOut" for="h1 dist tall" aria-live="polite"><span class="out">138 m <small>(454 ft) hidden by the curve</small></span><span class="small">The top 362 m (1,187 ft) of it shows above the horizon.</span></output>
 </div>
-<p>For example, from a beach (eyes 1.7 m up), the curve hides the lowest 138 m of a mountain 50 km away, so a 500 m mountain shows its top 362 m. The worked formula: the hidden height is (d − d₀)² × (1 − k) ÷ 2R, where d is the distance to the mountain, d₀ your distance to the horizon, R the Earth’s radius (6,371 km) and k = 0.13 the refraction coefficient.</p>
+<p>For example, from a beach at sea level (eyes 1.7 m, or 5 ft 7 in, up), the curve hides the lowest 138 m (454 ft) of a mountain 50 km (31 miles) away, so a 500 m (1,640 ft) mountain shows its top 362 m (1,187 ft). The worked formula: the hidden height is (d − d₀)² × (1 − k) ÷ 2R, where d is the distance to the mountain, d₀ your distance to the horizon, R the Earth’s radius (6,371 km) and k = 0.13 the refraction coefficient.</p>
 
 <h2>How refraction lets you see further</h2>
 <p>Light from far away bends slightly downwards as it passes through the air, which is denser near the ground. That lets you see a little over the curve: with the usual coefficient of 0.13, the horizon is about 7% further away than a straight line would reach. On some days the air bends light more, which is why a coast or island at the edge of view can appear one day and not the next.</p>
@@ -161,10 +165,10 @@
 <h2 id="questions">Questions</h2>
 <!-- Keep word for word the same as the FAQPage JSON-LD in <head> (build-guides.js writes both). -->
 <div class="faq">
-<h3>How far away is the horizon?</h3>
-<p>For someone standing at the water’s edge, with their eyes about 1.7 m up, the sea horizon is about 5.0 km away (4.7 km if light travelled in straight lines). The higher you are, the further it is: about 38 km from 100 m up and 121 km from 1,000 m.</p>
+<h3>How far away is the horizon at sea level?</h3>
+<p>Standing at sea level, with your eyes about 1.7 m (5 ft 7 in) up, the horizon is about 5.0 km (3.1 miles) away, or 4.7 km (2.9 miles) if light travelled in straight lines. The higher you are, the further it is: about 38 km (24 miles) from 100 m (328 ft) up and 121 km (75 miles) from 1,000 m (3,281 ft).</p>
 <h3>How far can you see from a mountain?</h3>
-<p>From the top of a 1,000 m mountain the sea horizon is about 121 km away, and another mountain further off can show above it: its top clears the curve if it is taller than the part the curve hides at that distance. The calculator above works that out.</p>
+<p>From the top of a 1,000 m (3,281 ft) mountain the sea horizon is about 121 km (75 miles) away, and another mountain further off can show above it: its top clears the curve if it is taller than the part the curve hides at that distance. The calculator above works that out.</p>
 <h3>Why can I sometimes see further than the numbers say?</h3>
 <p>Air bends light slightly downwards, so you see a little beyond the straight-line horizon. These figures use a refraction coefficient of 0.13, as Scan the Horizon does, but the real bending changes with the weather, so a distant coast or island can come and go from day to day.</p>
 </div>

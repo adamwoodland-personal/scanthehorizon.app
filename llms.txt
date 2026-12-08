@@ -14,8 +14,8 @@ Technical: static files only (index.html, xray.css, app.js and draw.js for the p
 
 - [Scan the Horizon](https://scanthehorizon.app/): the page itself; its About sheet explains how it works and answers questions (what it does, how it knows what is on the horizon, how far away the horizon is, accuracy, privacy, offline use)
 - [What you can see from the Glass House Mountains Lookout](https://scanthehorizon.app/glass-house-mountains/): the app's own drawing of the lookout's view, with every peak and hill in view within 25 km by bearing, distance and height, worked out by the app
-- [How far can you see?](https://scanthehorizon.app/how-far-can-you-see/): the distance to the horizon from any height, and how much of a far-off mountain the curve of the Earth hides, with two calculators using the app's own constants (refraction coefficient 0.13)
-- [Peak finder apps compared](https://scanthehorizon.app/peak-finder-apps/): PeakFinder, PeakVisor, HeyWhatsThat and Scan the Horizon side by side (price, platforms, offline use, what each names), checked on each product's own pages, with Peakery explained
+- [How far can you see?](https://scanthehorizon.app/how-far-can-you-see/): the distance to the horizon at sea level or from any height, in kilometres or miles (about 3.83√h km with h in metres, or 1.31√h miles with h in feet), and how much of a far-off mountain the curve of the Earth hides, with two calculators using the app's own constants (refraction coefficient 0.13)
+- [Peak finder apps compared](https://scanthehorizon.app/peak-finder-apps/): PeakFinder, PeakVisor, HeyWhatsThat and Scan the Horizon side by side (price, platforms, offline use, what each names), checked on each product's own pages, with Peakery explained and a PeakFinder or PeakVisor question
 
 ## Related
 

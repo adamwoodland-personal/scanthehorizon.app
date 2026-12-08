@@ -223,6 +223,9 @@ dialog.sheet::backdrop { background: rgba(15, 20, 26, 0.55); }
 .sheet .lead { font-size: 17px; }
 .sheet .hint { color: var(--muted); font-size: 14px; }
 .sheet .small, .sheet .note-s { color: var(--muted); font-size: 13px; }
+/* The guides line at the foot of the start screen: each link at least 24 px tall to tap (13 px text, 1.5 line height). */
+.sheet .guides { margin-top: 12px; }
+.sheet .guides a { display: inline-block; padding: 3px 0; }
 .sheet .note { color: inherit; }
 /* The questions in About (the FAQPage JSON-LD in index.html says the same, word for word). */
 .sheet h4 { margin: 14px 0 2px; font-size: 14.5px; color: var(--accent); }
