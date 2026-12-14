@@ -901,15 +901,16 @@ function setPlace(p, follow = false) {
 	placeUi();
 	startRun();
 }
-// The last searched place is remembered for next time, but a searched address is remembered as its
-// suburb or town, to about 100 m: the start screen shouldn't show a home address to whoever picks up
-// the phone, nor keep the doorstep in storage (a GPS fix is never kept at all).
+// The last searched place is remembered for next time, but a searched address (geocode.js isAddress:
+// a house, a home's name, a street) is remembered as its suburb or town, rounded to 0.01° as a link is
+// (about 1 km; it was 0.001° until 2026-12-14): the start screen shouldn't show a home address to
+// whoever picks up the phone, nor keep the doorstep in storage (a GPS fix is never kept at all).
 function choosePlace(p) {
 	locGen++; stopGps(); gpsWanted = false;
 	clearTrail();
 	if (p.source === 'search') {
-		const r3 = (v) => Math.round(v * 1000) / 1000;
-		prefs.place = p.address ? { name: p.locality || 'Your last search', lat: r3(p.lat), lon: r3(p.lon) } : { name: p.name, lat: p.lat, lon: p.lon };
+		const r2 = (v) => Math.round(v * 100) / 100;
+		prefs.place = p.address ? { name: p.locality || 'Your last search', lat: r2(p.lat), lon: r2(p.lon) } : { name: p.name, lat: p.lat, lon: p.lon };
 		savePrefs();
 	}
 	setPlace(p);
@@ -1053,9 +1054,9 @@ $('placeForm').addEventListener('submit', async (e) => {
 });
 
 // Links. By default the place is rounded to 0.01° (about 1 km); the exact one is behind a warning.
-// A searched address ("12 Smith Street") would give the street away whatever the rounding, so
-// the rounded link names only its suburb or town, and the full address goes only in the exact
-// link. A GPS fix is never named.
+// A searched address ("12 Smith Street", a named house, a street: geocode.js isAddress) would give
+// the street away whatever the rounding, so the rounded link names only its suburb or town, and the
+// full address goes only in the exact link. A GPS fix is never named.
 function linkFor(exact) {
 	const p = S.place;
 	if (!p) return null;

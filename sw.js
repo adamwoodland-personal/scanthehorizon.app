@@ -17,7 +17,7 @@
 //    The place search needs a connection anyway.
 //  - On activate, only this site's older caches (names starting 'sth-') are deleted.
 //  - Bump CACHE on every deploy that changes a precached file.
-const CACHE = 'sth-v19';
+const CACHE = 'sth-v20';
 const PLACES = 'sth-places-v1';
 // (300 place tiles until the airports came, sth-v13: a view reads one to four airport tiles beside its
 // place tiles, so this keeps as many views' names as before)
@@ -110,16 +110,20 @@ async function trim(c) {
 const NET_WAIT_MS = 6000;
 async function networkFirst(e, req) {
 	const open = caches.open(CACHE);
+	// A page is stored and looked up under its address without the query or the "#" part (2026-12-14): a
+	// shared #at=… place must not stay in Cache Storage, where Chromium and Firefox keep the full address of
+	// each stored request. The page is the same file whatever the address carries.
+	const u = new URL(req.url);
+	const key = req.mode === 'navigate' ? u.origin + u.pathname : req;
 	const cached = async () => {
 		const c = await open;
-		// ignoreSearch: a navigation can carry a query; the shell is the same page.
-		const hit = await c.match(req, { ignoreSearch: req.mode === 'navigate' });
+		const hit = await c.match(key);
 		if (hit) return hit;
 		return req.mode === 'navigate' ? (await c.match('/index.html')) || null : null;
 	};
 	const net = fetch(req);
 	// (the copy is taken before the response is handed on, and the worker kept alive until it is stored)
-	e.waitUntil(net.then((res) => { if (!res.ok) return null; const copy = res.clone(); return open.then((c) => c.put(req, copy)); }).catch(() => {}));
+	e.waitUntil(net.then((res) => { if (!res.ok) return null; const copy = res.clone(); return open.then((c) => c.put(key, copy)); }).catch(() => {}));
 	let timer = null;
 	const late = new Promise((ok) => { timer = setTimeout(() => ok(null), NET_WAIT_MS); });
 	try {
